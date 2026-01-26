@@ -1,0 +1,172 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Addition
+{
+
+public:
+int sum(int x, int y)
+{
+    return x + y;
+}
+
+};
+
+class Subtraction
+{
+public:
+int minus(int x, int y)
+{
+    return x - y;
+}
+
+};
+
+class Multiplication
+{
+public:
+int times(int x, int y)
+{
+    return x * y;
+}
+
+};
+
+class Division
+{
+public:
+int fraction(int x, int y)
+{
+    return x / y;
+}
+
+};
+
+class Chart
+{
+    public:
+    void table(int a, int b)
+    {
+        cout<<"The equation is equal to y="<<a<<"x"<<"+"<<b<<endl;
+        cout<<"X  |  Y"<<endl;
+        for(int i=0; i<=10; i++)
+        {
+            int y=a*i+b;
+            cout<<i<<"  |  "<<y<<endl;
+        }
+    }
+};
+
+class Slope
+{
+    public:
+    string table;
+    Chart chart;
+    void graph(int a, int b)
+    {
+        
+        cout<<"Do you want the table ";
+        cin>>table;
+        
+        if(table=="yes")
+        {
+            chart.table(a,b);
+        }
+        
+        else{
+            cout<<"The equation is equal to y="<<a<<"x"<<"+"<<b;
+        }
+    }
+    
+};
+
+int main()
+{
+    
+    int x;
+    int y;
+    int a;
+    int b;
+    int expression;
+    string equation;
+    
+    
+    cout<<"   TI-84 Plus   "<<endl;
+    cout<<" Texas Instruments"<<endl;
+    cout<<" ---------------"<<endl;
+    cout<<" |             |"<<endl;
+    cout<<" |             |"<<endl;
+    cout<<" |             |"<<endl;
+    cout<<" |             |"<<endl;
+    cout<<" --------------"<<endl;
+    cout<<"y=             "<<endl;
+    cout<<"7    8    9   x"<<endl;
+    cout<<"4    5    6   -"<<endl;
+    cout<<"1    2    3   +"<<endl;
+    cout<<"0    .    -   / Enter"<<endl;
+    
+    cout<<"Do you want to do slope equation ";
+    cin>>equation;
+    
+    if(equation=="yes")
+    {
+         cout<<"Pick the slope "<<endl;
+         cin>>a;
+    
+        cout<<"Pick the y intercept"<<endl;
+        cin>>b;
+        Slope slope;
+        
+        slope.graph(a,b);
+        
+        
+
+    }
+    
+    else if(equation=="no"){
+    cout<<"Pick 1st number "<<endl;
+    cin>>x;
+    
+    cout<<"Pick 2nd number "<<endl;
+    cin>>y;
+    
+    cout<<"Pick an expression to do the calculation "<<endl;
+    cin>>expression;
+    
+    
+    switch(expression)
+    
+    {
+        case 1:
+        Multiplication multi;
+        cout<<"Multiplication is equal to "<<multi.times(x,y)<<endl;
+        break;
+        
+        case 2:
+        Subtraction sub;
+        cout<<"Subtraction is equal to "<<sub.minus(x,y)<<endl;
+        break;
+        
+        case 3:
+        Addition add;
+        cout<<"Addition is equal to "<<add.sum(x,y)<<endl;
+        break;
+        
+        case 4:
+        Division divi;
+        cout<<"Division is equal to "<<divi.fraction(x,y)<<endl;
+        break;
+        
+        default:
+        cout<<"Wrong symbol "<<endl;
+        break;
+        
+    }
+    
+    }
+    
+    
+
+    
+}
